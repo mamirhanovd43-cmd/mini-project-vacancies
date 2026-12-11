@@ -1,46 +1,184 @@
 <!DOCTYPE html>
 <html lang="kk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Вакансиялар</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 12px; }
-    input, select, button { padding: 6px; margin: 2px; }
-    table { border-collapse: collapse; width: 100%; margin-top: 10px; }
-    th, td { border: 1px solid #888; padding: 6px; text-align: left; }
-    #stats { background: #eef6ff; padding: 10px; margin: 10px 0; border-radius: 6px; }
-    .row { margin: 8px 0; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вакансиялар</title>
+<meta name="description" content="Вакансиялар веб-қосымшасы: пайдаланушы және әкімші бөлімі">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f4f6fb;--card:#ffffff;--text:#1b2233;--muted:#667088;--line:#e3e7f0;
+  --accent:#4f46e5;--accent-text:#ffffff;--soft:#eef0ff;--danger:#d83a52;--ok:#14935f;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0f1220;--card:#181c30;--text:#e8ebf7;--muted:#98a1bd;--line:#2a3050;
+    --accent:#818cf8;--accent-text:#0f1220;--soft:#232850;--danger:#ff6b81;--ok:#3ddc97;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f1220;--card:#181c30;--text:#e8ebf7;--muted:#98a1bd;--line:#2a3050;
+  --accent:#818cf8;--accent-text:#0f1220;--soft:#232850;--danger:#ff6b81;--ok:#3ddc97;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+h1{margin:0;font-size:26px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:14px;margin-top:2px}
+.hbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--accent)}
+.badge.admin{background:var(--accent);color:var(--accent-text)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 1px 2px rgba(20,25,50,.04)}
+.card h2{margin:0 0 12px;font-size:14px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat .v{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.stat .l{font-size:13px;color:var(--muted)}
+.stat.main{background:var(--accent);border-color:var(--accent)}
+.stat.main .v,.stat.main .l{color:var(--accent-text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;font-size:15px}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:10px 16px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+button.ghost{background:transparent}
+button.del{color:var(--danger)}
+button:hover{filter:brightness(.96)}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.msg{font-size:13px;color:var(--danger);min-height:18px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.toolbar>div{flex:1 1 200px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{font-size:12px;text-align:left;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.t{font-weight:600}
+.pill{display:inline-block;background:var(--soft);color:var(--accent);padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.sal{font-variant-numeric:tabular-nums;font-weight:600}
+.rowbtns{display:flex;gap:6px;justify-content:flex-end}
+.rowbtns button{padding:6px 10px;font-size:13px}
+.empty{text-align:center;color:var(--muted);padding:28px 8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.show{opacity:1}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
 </head>
 <body>
-  <h1>Вакансиялар</h1>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Вакансиялар</h1>
+      <div class="sub">Мини-жоба · 21-нұсқа</div>
+    </div>
+    <div class="hbtns">
+      <span class="badge" id="roleBadge">Пайдаланушы</span>
+      <button class="primary" id="loginBtn" type="button">Әкімші кіруі</button>
+      <button class="ghost" id="logoutBtn" type="button" hidden>Шығу</button>
+      <button class="ghost" id="themeBtn" type="button">Тақырып</button>
+    </div>
+  </header>
 
-  <div class="row">
-    <input id="title" placeholder="Лауазымы">
-    <input id="company" placeholder="Компания">
-    <input id="salary" type="number" min="0" placeholder="Жалақы">
-    <input id="city" placeholder="Қала">
-    <button id="addBtn">Қосу</button>
+  <div class="card" id="loginCard" hidden>
+    <h2>Әкімші кіруі</h2>
+    <div class="grid">
+      <div><label for="pass">Құпиясөз</label><input id="pass" type="password" placeholder="Құпиясөз"></div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="enterBtn" type="button">Кіру</button>
+      <button class="ghost" id="cancelLoginBtn" type="button">Жабу</button>
+      <span class="msg" id="loginMsg"></span>
+    </div>
+    <div class="hint">Құпиясөзді сервер тексереді (.env ішіндегі ADMIN_PASSWORD).</div>
   </div>
 
-  <div class="row">
-    <input id="search" placeholder="Лауазым бойынша іздеу">
-    <select id="cityFilter"><option value="">Барлық қалалар</option></select>
-    <button id="searchBtn">Іздеу</button>
-    <button id="resetBtn">Тазалау</button>
+  <div class="tabs" id="tabs" hidden>
+    <button type="button" id="tabVac" class="on">Вакансиялар</button>
+    <button type="button" id="tabApps">Өтініштер (<span id="appCount">0</span>)</button>
   </div>
 
-  <div id="stats">Статистика жүктелуде...</div>
+  <div id="vacView">
+    <div class="stats">
+      <div class="stat main"><div class="v" id="sAvg">0 ₸</div><div class="l" id="sAvgL">Орташа жалақы</div></div>
+      <div class="stat"><div class="v" id="sTotal">0</div><div class="l">Вакансия саны</div></div>
+      <div class="stat"><div class="v" id="sMax">0 ₸</div><div class="l">Ең жоғары жалақы</div></div>
+      <div class="stat"><div class="v" id="sMin">0 ₸</div><div class="l">Ең төмен жалақы</div></div>
+    </div>
 
-  <table>
-    <thead>
-      <tr><th>ID</th><th>Лауазымы</th><th>Компания</th><th>Жалақы</th><th>Қала</th><th></th></tr>
-    </thead>
-    <tbody id="list"></tbody>
-  </table>
-  <p id="empty" hidden>Ештеңе табылмады</p>
+    <div class="card" id="formCard" hidden>
+      <h2 id="formTitle">Жаңа вакансия</h2>
+      <div class="grid">
+        <div><label for="title">Лауазымы</label><input id="title" placeholder="Мысалы: Frontend әзірлеуші" maxlength="100"></div>
+        <div><label for="company">Компания</label><input id="company" placeholder="Мысалы: Kaspi Lab" maxlength="100"></div>
+        <div><label for="salary">Жалақы (₸)</label><input id="salary" type="number" min="0" placeholder="500000"></div>
+        <div><label for="city">Қала</label><input id="city" placeholder="Алматы" maxlength="50" list="cityList"><datalist id="cityList"></datalist></div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="saveBtn" type="button">Қосу</button>
+        <button class="ghost" id="cancelBtn" type="button" hidden>Бас тарту</button>
+        <span class="msg" id="msg"></span>
+      </div>
+    </div>
 
-  <script src="app.js"></script>
+    <div class="card" id="applyCard" hidden>
+      <h2 id="applyTitle">Өтініш қалдыру</h2>
+      <div class="grid">
+        <div><label for="aName">Аты-жөніңіз</label><input id="aName" placeholder="Аты-жөні" maxlength="80"></div>
+        <div><label for="aPhone">Телефон</label><input id="aPhone" placeholder="+7 7xx xxx xx xx" maxlength="30"></div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="sendApplyBtn" type="button">Жіберу</button>
+        <button class="ghost" id="cancelApplyBtn" type="button">Бас тарту</button>
+        <span class="msg" id="aMsg"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Тізім</h2>
+      <div class="toolbar">
+        <div><label for="search">Лауазым бойынша іздеу</label><input id="search" placeholder="Іздеу..."></div>
+        <div><label for="cityFilter">Қала бойынша сүзу</label><select id="cityFilter"></select></div>
+        <div style="flex:0 0 auto;align-self:flex-end"><button class="ghost" id="resetBtn" type="button">Тазалау</button></div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>ID</th><th>Лауазымы</th><th>Компания</th><th>Жалақы</th><th>Қала</th><th></th></tr></thead>
+          <tbody id="list"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty" hidden><div id="emptyText">Ештеңе табылмады</div></div>
+      <div class="note">Деректер PostgreSQL қорынан Express API арқылы келеді.</div>
+    </div>
+  </div>
+
+  <div id="appsView" hidden>
+    <div class="card">
+      <h2>Келіп түскен өтініштер</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Күні</th><th>Вакансия</th><th>Аты-жөні</th><th>Телефон</th><th></th></tr></thead>
+          <tbody id="appList"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="appEmpty" hidden>Өтініштер жоқ. Пайдаланушы вакансияға өтініш қалдырғанда осында көрінеді.</div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
 </body>
 </html>
