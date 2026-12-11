@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вакансиялар</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 12px; }
+    input, select, button { padding: 6px; margin: 2px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+    th, td { border: 1px solid #888; padding: 6px; text-align: left; }
+    #stats { background: #eef6ff; padding: 10px; margin: 10px 0; border-radius: 6px; }
+    .row { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <h1>Вакансиялар</h1>
+
+  <div class="row">
+    <input id="title" placeholder="Лауазымы">
+    <input id="company" placeholder="Компания">
+    <input id="salary" type="number" min="0" placeholder="Жалақы">
+    <input id="city" placeholder="Қала">
+    <button id="addBtn">Қосу</button>
+  </div>
+
+  <div class="row">
+    <input id="search" placeholder="Лауазым бойынша іздеу">
+    <select id="cityFilter"><option value="">Барлық қалалар</option></select>
+    <button id="searchBtn">Іздеу</button>
+    <button id="resetBtn">Тазалау</button>
+  </div>
+
+  <div id="stats">Статистика жүктелуде...</div>
+
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Лауазымы</th><th>Компания</th><th>Жалақы</th><th>Қала</th><th></th></tr>
+    </thead>
+    <tbody id="list"></tbody>
+  </table>
+  <p id="empty" hidden>Ештеңе табылмады</p>
+
+  <script src="app.js"></script>
+</body>
+</html>
